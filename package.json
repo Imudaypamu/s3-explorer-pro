@@ -1,0 +1,86 @@
+{
+  "name": "s3-explorer-pro",
+  "displayName": "S3 Explorer Pro",
+  "description": "Browse Amazon S3 buckets in the VS Code sidebar. Preview, download, upload, delete and presign objects, and run a bucket analytics dashboard that shows size by prefix, storage classes, data age, Hive partitions, Spark small-file hotspots and storage cost recommendations.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#1b660f", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/s3-explorer-pro.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/s3-explorer-pro/issues" },
+  "homepage": "https://github.com/Imudaypamu/s3-explorer-pro#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Other"],
+  "keywords": ["aws", "s3", "bucket", "explorer", "data lake", "parquet", "small files", "storage", "spark", "finops"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": { "activitybar": [{ "id": "s3ExplorerPro", "title": "S3 Explorer", "icon": "media/s3.svg" }] },
+    "views": { "s3ExplorerPro": [{ "id": "s3Explorer.buckets", "name": "Buckets", "icon": "media/s3.svg" }] },
+    "viewsWelcome": [{ "view": "s3Explorer.buckets", "contents": "No buckets to show.\n[Refresh](command:s3Explorer.refresh)\n[Try demo analytics](command:s3Explorer.demoAnalytics)" }],
+    "commands": [
+      { "command": "s3Explorer.refresh", "title": "Refresh", "category": "S3", "icon": "$(refresh)" },
+      { "command": "s3Explorer.goTo", "title": "Go to S3 URI…", "category": "S3", "icon": "$(go-to-file)" },
+      { "command": "s3Explorer.preview", "title": "Preview Object", "category": "S3", "icon": "$(eye)" },
+      { "command": "s3Explorer.download", "title": "Download…", "category": "S3", "icon": "$(cloud-download)" },
+      { "command": "s3Explorer.upload", "title": "Upload Files Here…", "category": "S3", "icon": "$(cloud-upload)" },
+      { "command": "s3Explorer.delete", "title": "Delete…", "category": "S3", "icon": "$(trash)" },
+      { "command": "s3Explorer.copyUri", "title": "Copy S3 URI", "category": "S3" },
+      { "command": "s3Explorer.copyHttpsUrl", "title": "Copy HTTPS URL", "category": "S3" },
+      { "command": "s3Explorer.presign", "title": "Copy Pre-signed URL…", "category": "S3", "icon": "$(link)" },
+      { "command": "s3Explorer.analytics", "title": "Analyze Bucket / Prefix", "category": "S3", "icon": "$(graph)" },
+      { "command": "s3Explorer.demoAnalytics", "title": "Open Demo Analytics", "category": "S3" },
+      { "command": "s3Explorer.openConsole", "title": "Open in AWS Console", "category": "S3" },
+      { "command": "s3Explorer.pin", "title": "Pin / Unpin Bucket", "category": "S3", "icon": "$(pin)" },
+      { "command": "s3Explorer.toggleDemo", "title": "Toggle Demo Mode", "category": "S3" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "s3Explorer.goTo", "when": "view == s3Explorer.buckets", "group": "navigation@1" },
+        { "command": "s3Explorer.analytics", "when": "view == s3Explorer.buckets", "group": "navigation@2" },
+        { "command": "s3Explorer.refresh", "when": "view == s3Explorer.buckets", "group": "navigation@3" },
+        { "command": "s3Explorer.toggleDemo", "when": "view == s3Explorer.buckets", "group": "more" }
+      ],
+      "view/item/context": [
+        { "command": "s3Explorer.analytics", "when": "viewItem =~ /s3bucket|s3prefix/", "group": "inline@1" },
+        { "command": "s3Explorer.upload", "when": "viewItem =~ /s3bucket|s3prefix/", "group": "inline@2" },
+        { "command": "s3Explorer.pin", "when": "viewItem == s3bucket", "group": "1_main@0" },
+        { "command": "s3Explorer.analytics", "when": "viewItem =~ /s3bucket|s3prefix/", "group": "1_main@1" },
+        { "command": "s3Explorer.upload", "when": "viewItem =~ /s3bucket|s3prefix/", "group": "1_main@2" },
+        { "command": "s3Explorer.preview", "when": "viewItem == s3object", "group": "inline@1" },
+        { "command": "s3Explorer.download", "when": "viewItem =~ /s3object|s3prefix/", "group": "inline@2" },
+        { "command": "s3Explorer.preview", "when": "viewItem == s3object", "group": "1_main@1" },
+        { "command": "s3Explorer.download", "when": "viewItem =~ /s3object|s3prefix/", "group": "1_main@3" },
+        { "command": "s3Explorer.presign", "when": "viewItem == s3object", "group": "2_copy@1" },
+        { "command": "s3Explorer.copyUri", "when": "viewItem =~ /s3object|s3prefix|s3bucket/", "group": "2_copy@2" },
+        { "command": "s3Explorer.copyHttpsUrl", "when": "viewItem =~ /s3object|s3prefix/", "group": "2_copy@3" },
+        { "command": "s3Explorer.openConsole", "when": "viewItem =~ /s3object|s3prefix|s3bucket/", "group": "3_nav@1" },
+        { "command": "s3Explorer.refresh", "when": "viewItem =~ /s3bucket|s3prefix/", "group": "3_nav@2" },
+        { "command": "s3Explorer.delete", "when": "viewItem =~ /s3object|s3prefix/", "group": "9_danger@1" }
+      ],
+      "commandPalette": [
+        { "command": "s3Explorer.preview", "when": "false" }, { "command": "s3Explorer.download", "when": "false" },
+        { "command": "s3Explorer.upload", "when": "false" }, { "command": "s3Explorer.delete", "when": "false" },
+        { "command": "s3Explorer.copyUri", "when": "false" }, { "command": "s3Explorer.copyHttpsUrl", "when": "false" },
+        { "command": "s3Explorer.presign", "when": "false" }, { "command": "s3Explorer.pin", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "S3 Explorer Pro",
+      "properties": {
+        "s3Explorer.profile": { "type": "string", "default": "", "description": "AWS profile (empty = AWS_PROFILE / default chain)." },
+        "s3Explorer.region": { "type": "string", "default": "", "description": "AWS region override." },
+        "s3Explorer.cliPath": { "type": "string", "default": "aws", "description": "Path to the AWS CLI v2 executable." },
+        "s3Explorer.bucketFilter": { "type": "string", "default": "", "description": "Regular expression to filter bucket names." },
+        "s3Explorer.pinnedBuckets": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Buckets pinned to the top of the tree." },
+        "s3Explorer.maxItemsPerLevel": { "type": "number", "default": 1000, "description": "Maximum objects/prefixes listed per tree level." },
+        "s3Explorer.previewMaxMB": { "type": "number", "default": 25, "description": "Ask before previewing objects larger than this." },
+        "s3Explorer.analyticsMaxObjects": { "type": "number", "default": 100000, "description": "Maximum objects listed for analytics." },
+        "s3Explorer.smallFileMB": { "type": "number", "default": 32, "description": "Files smaller than this count as small files." },
+        "s3Explorer.demoMode": { "type": "boolean", "default": false, "description": "Use a synthetic data-lake bucket (no AWS account needed)." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.js", "package": "npx @vscode/vsce package" }
+}
