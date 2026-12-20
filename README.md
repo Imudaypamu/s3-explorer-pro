@@ -1,5 +1,7 @@
 # 🪣 S3 Explorer Pro
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/s3-explorer-pro](https://github.com/Imudaypamu/s3-explorer-pro)
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85-007ACC?logo=visualstudiocode) ![AWS CLI v2](https://img.shields.io/badge/AWS%20CLI-v2-FF9900?logo=amazonaws) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 
 **An S3 browser built for data engineers.** Browse buckets from the activity bar and preview objects (gzip is decompressed automatically) without leaving VS Code. Run a **bucket analytics dashboard** that finds Spark small-file hotspots, Hive partitions, stale data in expensive storage classes and row-based formats that should be Parquet.
@@ -98,5 +100,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/s3-explorer-pro](https://github.com/Imudaypamu/s3-explorer-pro)
 <!-- common:end -->
